@@ -1,4 +1,4 @@
-"""FastMCP server exposing the Ed Discussion API to LLM clients."""
+"""MCP server exposing the Ed Discussion API to LLM clients."""
 
 from __future__ import annotations
 
@@ -9,9 +9,10 @@ import os
 import sys
 from typing import Annotated, Any
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 from pydantic import Field
 
+from edstem_mcp import __version__
 from edstem_mcp.cache import TTLCache
 from edstem_mcp.client import EdClient
 from edstem_mcp.config import Settings
@@ -26,8 +27,9 @@ from edstem_mcp.models import Comment, Lesson, Slide, Thread, UserResponse
 
 log = logging.getLogger("edstem-mcp")
 
-mcp = FastMCP(
+mcp = MCPServer(
     name="edstem",
+    version=__version__,
     instructions=(
         "Ed Discussion (edstem.org) access. Use this server to look up course "
         "knowledge: enrolled courses, lessons (assignment specs, slides), "

@@ -36,4 +36,3 @@ coverage.xml
 *.swp
 
 # Lockfile (managed by uv on the user's side)
-uv.lock
